@@ -6,7 +6,7 @@ description: >
   Run the re-verification cycle over an OKF bundle — triage by expiry, re-check claims against upstream, run a version-currency sweep, prune what no longer earns its place, and stamp the release. Use when concepts are approaching `stale_after`, after a scheduled gate reports expiry, or before cutting a bundle release.
 
 metadata:
-  version: "0.1.15"
+  version: "0.1.16"
 license: MIT
 ---
 
@@ -539,26 +539,10 @@ BUNDLE=knowledge
 okf validate "$BUNDLE"   # exit 1 on any ERROR; stale concepts appear as WARN findings
 okf lint "$BUNDLE"
 
-# 2. Nothing claims verification it cannot have had — okf does not check this
-python3 - "$BUNDLE" <<'PY'
-import sys, yaml, pathlib
-root = pathlib.Path(sys.argv[1]); fail = False
-for p in sorted(root.rglob('*.md')):
-    if p.name in ('index.md', 'log.md'):
-        continue
-    meta = yaml.safe_load(p.read_text().split('---')[1]) or {}
-    if meta.get('verified') and not meta.get('sources'):
-        print(f"FAIL {p.relative_to(root)}: `verified` with no `sources` to have checked")
-        fail = True
-if not fail:
-    print("verification coherence OK")
-sys.exit(1 if fail else 0)
-PY
-
-# 3. The release is named inside the bundle, not only in a git tag
-grep -qE '^\*\*Releases\*\*' "$BUNDLE/log.md" \
-  && echo "release map present in the preamble" \
-  || echo "FAIL: no release map — a detached copy cannot name its version"
+# 2-3. Nothing claims verification it cannot have had, and the release is named inside the
+#      bundle: both are gates in okf-quality's .lefthook.yml. --force because lefthook skips every
+#      command when nothing is staged, and exits 0 having checked nothing.
+lefthook run pre-commit --force
 
 # 4. No heading violates §9 (a release heading is the way this goes wrong)
 grep -nE '^## ' "$BUNDLE/log.md" | grep -vE '^[0-9]+:## [0-9]{4}-[0-9]{2}-[0-9]{2}$' \

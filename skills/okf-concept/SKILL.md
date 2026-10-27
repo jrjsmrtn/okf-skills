@@ -6,7 +6,7 @@ description: >
   Author or revise a single concept in an Open Knowledge Format bundle. Use when adding a concept to an OKF bundle, correcting one, deciding whether a subject earns a file at all, choosing its `stale_after`, or wiring per-claim attribution between footnotes and `sources`.
 
 metadata:
-  version: "0.1.15"
+  version: "0.1.16"
 license: MIT
 ---
 
@@ -202,11 +202,12 @@ okf validate "$BUNDLE"   # §5.2 datetimes, §5.5 expiry, §8 index frontmatter,
 okf lint "$BUNDLE"       # the same findings, warnings only; footnote faults carry okf/sources/footnote-*
 ```
 
-**Findings carry a stable rule ID** (`okf/<family>/<check>`), and footnote faults and `stale` are WARN,
-so both commands exit 0 on them. Gate on the findings, not the exit code:
+**Findings carry a stable rule ID** (`okf/<family>/<check>`), and footnote faults, dead links in a
+concept body (`okf/links/broken`) and `stale` are WARN, so both commands exit 0 on them. Gate on the
+findings, not the exit code — `okf-quality` has the full gate set:
 
 ```bash
-okf validate "$BUNDLE" | yq -p=json '.findings[] | select(.rule | test("footnote|lifecycle/stale$"))'
+okf validate "$BUNDLE" | yq -p=json -o=json '.findings[] | select(.rule | test("footnote|links/broken|lifecycle/stale$"))'
 ```
 
 **Entry formats `okf` enforces** (measured 2026-10-27, and each one cost a failed first fixture):

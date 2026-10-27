@@ -12,6 +12,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-10-27
+
+**A hook that reads `okf validate`'s exit code passes a broken bundle, and nothing in the plugin
+said how to gate on anything else.** Measured against the `okf` CLI v0.5.0: footnote faults, a dead
+link in a concept body and an expired `stale_after` are all `WARN`, exit 0. Twelve bundle repositories
+each hand-wrote their own hook; seven of them carry the same six commands and five do not.
+
+### Added
+
+- **`okf-quality`** — the gates for a bundle repository, complementing `setup-git-hooks` the way
+  `elixir-quality` does for Elixir. A table of what `okf` does and does not fail on, each row
+  measured with a fault planted and a clean control; three per-commit gates (`okf-findings`,
+  `verified-coherence`, `release-map`) as a tested `.lefthook.yml`; a scheduled expiry sweep, kept out
+  of the commit hook on purpose; and a **self-test that plants one fault of each kind** and expects
+  every gate to object. **Run before shipping**: clean control passes, each planted fault fails,
+  sabotaging a gate makes the self-test report `WRONG` and exit 1, a missing `okf` or `yq` fails
+  closed, `okf`'s own exit code (2, on a missing bundle) is propagated rather than swallowed.
+- **Two things `okf` does not detect at all**, measured: `verified` with no `sources`, and a dead
+  link in the root `index.md`. The first has a gate; the second is stated as a gap and left open.
+- **A `lefthook` trap**, measured with 2.2.2: it skips every command when nothing is staged, so
+  `lefthook run pre-commit` on a clean tree exited 0 with a dead link in it. `--force` fails the
+  same tree; `--all-files` does not force these commands.
+
+### Changed
+
+- `okf-bundle` — the Gates section said *three checks* above a two-row table; it now says two kinds,
+  and states that `okf validate` exits 0 on most of what it finds.
+- `okf-concept` — the exit-0 list gains `okf/links/broken`, and the `yq` filter takes `-o=json`
+  (without it `yq` writes a warning to stderr on every call).
+- `okf-verify` — its pre-tag `verified`-without-`sources` and release-map checks now run the
+  `okf-quality` gates instead of carrying their own copy. One copy, so they cannot drift. The `python3`
+  + `pyyaml` dependency for that check is gone; two other `okf-verify` scripts still need it.
+
+
 ## [0.1.15] - 2026-10-27
 
 **The skills told readers `okf` does not check two things it now checks.** The coverage claims were

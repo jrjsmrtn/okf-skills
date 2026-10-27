@@ -6,7 +6,7 @@ description: >
   Scaffold or restructure an Open Knowledge Format bundle — the directory layout, the reserved files and their constraints, link conventions, versioning, and gate wiring. Use when creating a new OKF bundle, extracting one from a parent repository, or auditing an existing bundle's structure.
 
 metadata:
-  version: "0.1.15"
+  version: "0.1.16"
 license: MIT
 ---
 
@@ -312,7 +312,7 @@ name what it invalidates, and accept that the number is only an ordering.
 
 ## Gates
 
-A bundle needs three checks, and one of them cannot be a hook:
+A bundle needs two kinds of check, and one of them cannot be a hook:
 
 | When | Checks | Catches |
 |---|---|---|
@@ -322,6 +322,10 @@ A bundle needs three checks, and one of them cannot be a hook:
 **Expiry is a function of today's date, not of a diff.** A concept expires on a repository nobody is
 committing to, so no commit hook will ever fire for it. Wire a scheduled run — `launchd`, `cron`, or
 a CI schedule — and make its failure visible somewhere a human looks.
+
+**`okf validate` exits 0 on most of what it finds** — footnote faults, dead links in a concept
+body, expiry — so a hook that reads only its exit code passes a broken bundle. `okf-quality` gives
+the gates that read the findings instead, and the self-test that proves they can fail.
 
 If the checkers live outside the bundle repository, **fail loudly when they are absent** rather than
 skipping. A gate that quietly does nothing is worse than no gate: it reports success.
@@ -337,7 +341,7 @@ resolution. It is one static binary, emits JSON, and exits non-zero on error.
 go install github.com/okfcli/okf/cmd/okf@latest   # or fetch a signed release + verify checksums
 
 BUNDLE=knowledge
-okf validate "$BUNDLE"    # exit 1 on any ERROR
+okf validate "$BUNDLE"    # exit 1 on any ERROR — and 0 on warnings; see okf-quality
 okf lint "$BUNDLE"        # recommended fields; footnote -> sources[].id join (§5.1)
 ```
 
@@ -377,6 +381,7 @@ grep -nE '^## ' "$BUNDLE/log.md" | grep -vE '^[0-9]+:## [0-9]{4}-[0-9]{2}-[0-9]{
 ## Related Skills
 
 - `okf-concept` — write the concepts this structure holds
+- `okf-quality` — the gates: what fails a commit, what runs on a schedule
 - `okf-verify` — the cycle that keeps them true
 - `bootstrap-project` (project-orchestration-skills) — tier, distribution profile and the repository
   furniture around the bundle

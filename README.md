@@ -19,6 +19,7 @@ is *what you consult while following one*.
 | `okf-bundle` | Creating a bundle, extracting one so it can be distributed, or auditing its structure |
 | `okf-concept` | Adding or correcting a single concept — sourcing, attribution, `stale_after` |
 | `okf-verify` | Running the review cycle — expiry triage, re-checking claims, version-currency sweep, release |
+| `okf-quality` | Wiring a bundle repository's gates — what fails a commit, what runs on a schedule, and making `okf` fail at all |
 
 ## What these encode
 
@@ -28,6 +29,9 @@ having a skill for are the ones that went wrong first:
 - **The footnote label is a join key, not decoration.** A footnote whose label is not a
   `sources[].id` attributes nothing while looking like it does, and a footnote *definition* nobody
   references renders as nothing at all — a source that reads as cited is silently absent.
+- **`okf` warns and exits 0.** Footnote faults, dead links in a concept body and expiry are all
+  warnings, so a hook that reads only the exit code passes a broken bundle. `okf-quality` gates on the
+  findings, and ships a self-test that plants each fault to prove the gates can fail.
 - **`verified` is an act.** A date moved to silence a warning is indistinguishable, to every gate
   ever written, from a claim that was actually re-checked.
 - **"Is the claim accurate" and "is the cited version current" are different questions.** A full
@@ -54,7 +58,7 @@ The skills add one check it does not make, measured against v0.5.0 on 2026-10-27
 
 - `verified` present with no `sources` to have checked
 
-That needs `python3` and `pyyaml`. Footnotes **cited but never defined** and **defined but never cited**
+That check is in `okf-quality`, alongside the gates that make `okf` fail at all, and needs `yq`. Footnotes **cited but never defined** and **defined but never cited**
 were on this list until `okf` v0.5.0 began reporting both — **at WARN, exit 0**, so a gate must read the
 findings rather than the exit code. Everything else, `okf` does better.
 

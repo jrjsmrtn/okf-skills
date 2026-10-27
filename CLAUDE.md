@@ -4,8 +4,9 @@ Claude Code plugin providing skills for authoring and maintaining **Open Knowled
 
 ## Overview
 
-3 skills covering the lifecycle of a knowledge bundle: scaffold it (`okf-bundle`), write a concept in
-it (`okf-concept`), keep it true (`okf-verify`).
+4 skills covering the lifecycle of a knowledge bundle: scaffold it (`okf-bundle`), write a concept in
+it (`okf-concept`), keep it true (`okf-verify`), and gate it (`okf-quality`, which complements
+`setup-git-hooks` the way `elixir-quality` does for Elixir).
 
 This is a **format plugin**, in the family of `diataxis-skills`, `c4-skills` and `obsidian-skills` —
 one artifact format, its conventions and its checks. It is not a lifecycle plugin; ADR-0008's
@@ -55,7 +56,9 @@ structure and versioning.
   is what caught it
 - **Claims about what `okf` does or does not check must be re-measured, not remembered.** The
   coverage table in `okf-concept` is pinned to v0.5.0 (2026-10-27); upstream is active — it moved 0.2.1 → 0.5.0 in under three months and absorbed two of the three residual checks
-- Residual checks depend on `python3` + `pyyaml` and nothing else. No plugin-local scripts to install
+- The `okf-quality` gates depend on `okf` and `yq` and fail closed without them; two `okf-verify` scripts
+  (the inventory and the pull-request check) still depend on `python3` + `pyyaml`. No plugin-local
+  scripts to install
 - Distinguish **spec** from **house convention** everywhere. OKF v0.2 requires parseable frontmatter
   and a non-empty `type`; almost everything else these skills recommend is a choice, and must be
   labelled as one
