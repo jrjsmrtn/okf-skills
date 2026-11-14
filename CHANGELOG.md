@@ -12,6 +12,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.17] - 2026-11-14
+
+**The plugin delegated conformance to `okf` and never pointed at the standard `okf` implements.**
+No skill, the README or CLAUDE.md linked the OKF specification, and `yq` and `mq` were named
+without a link.
+
+### Changed
+
+- **Link the specification** (`SPEC.md` in `GoogleCloudPlatform/open-knowledge-format`) where the
+  plugin says `okf` covers or validates "the spec": README, CLAUDE.md, `okf-bundle`, `okf-concept`.
+- **Link `yq`** at its first prose mention in README, CLAUDE.md and `okf-quality`, and **`mq`** in
+  `okf-concept`. Documentation only: no gate, script or rule changed.
+
 ## [0.1.16] - 2026-10-27
 
 **A hook that reads `okf validate`'s exit code passes a broken bundle, and nothing in the plugin

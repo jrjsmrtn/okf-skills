@@ -6,7 +6,7 @@ description: >
   Wire the quality gates for an OKF bundle repository — which checks run on every commit, which run on a schedule, and how to make the `okf` CLI fail a build, because it exits 0 on warnings. Use when creating a bundle repository, adding hooks or CI to an existing one, after a gate passed something it should have failed, or when scheduling the expiry sweep. Complements setup-git-hooks with the checks only a bundle needs.
 
 metadata:
-  version: "0.1.16"
+  version: "0.1.17"
 license: MIT
 ---
 
@@ -134,7 +134,7 @@ What each one is for:
   warnings. That is a local call, stricter than the specification: the OKF v0.2 spec requires only
   `type`, and a bundle that treats `title`, `description` and `tags` as optional should narrow the
   `select` to the rule families it cares about. It propagates `okf`'s own exit code when the tool
-  fails, rather than turning a crash into a pass. A missing `okf` or `yq` **fails**.
+  fails, rather than turning a crash into a pass. A missing `okf` or [`yq`](https://github.com/mikefarah/yq) **fails**.
 - **`verified-coherence`** closes the first undetected row: `verified` is an act of checking, and a
   stamp with no `sources` cannot have been one. It uses `yq -f extract`, which reads the frontmatter
   as its own document — see `process-structured-data` for why a YAML tool pointed at the whole file,

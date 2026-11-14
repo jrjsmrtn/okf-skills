@@ -50,7 +50,7 @@ Every skill's Validation section is executable — commands with expected output
 a paragraph that instructs).
 
 **Conformance is delegated to [`okfcli/okf`](https://github.com/okfcli/okf)**, the vendor-neutral Go
-CLI — one static binary, JSON output, non-zero exit on error. It covers the spec more thoroughly than
+CLI — one static binary, JSON output, non-zero exit on error. It covers the [spec](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md) more thoroughly than
 a local script will: §5.1 footnote→`sources[].id`, §5.2 ISO datetimes, §5.5 expiry, §8 index
 frontmatter, §9 log headings, and link resolution.
 
@@ -58,7 +58,7 @@ The skills add one check it does not make, measured against v0.5.0 on 2026-10-27
 
 - `verified` present with no `sources` to have checked
 
-That check is in `okf-quality`, alongside the gates that make `okf` fail at all, and needs `yq`. Footnotes **cited but never defined** and **defined but never cited**
+That check is in `okf-quality`, alongside the gates that make `okf` fail at all, and needs [`yq`](https://github.com/mikefarah/yq). Footnotes **cited but never defined** and **defined but never cited**
 were on this list until `okf` v0.5.0 began reporting both — **at WARN, exit 0**, so a gate must read the
 findings rather than the exit code. Everything else, `okf` does better.
 

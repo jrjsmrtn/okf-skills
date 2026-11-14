@@ -30,7 +30,7 @@ structure and versioning.
 **Out**:
 
 - **Conformance checking.** Delegated to [`okfcli/okf`](https://github.com/okfcli/okf), the
-  vendor-neutral Go CLI. It covers §5.1/§5.2/§5.5/§8/§9 and links — more of the spec than the local
+  vendor-neutral Go CLI. It covers §5.1/§5.2/§5.5/§8/§9 and links — more of the [spec](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md) than the local
   gates ever did, and it is maintained by people reading the spec. The skills add only the one
   residual check it does not perform: `verified` without `sources`. (Both footnote-*definition*
   directions were residual until `okf` v0.5.0 began reporting them.) Do not reimplement conformance here.
@@ -56,7 +56,7 @@ structure and versioning.
   is what caught it
 - **Claims about what `okf` does or does not check must be re-measured, not remembered.** The
   coverage table in `okf-concept` is pinned to v0.5.0 (2026-10-27); upstream is active — it moved 0.2.1 → 0.5.0 in under three months and absorbed two of the three residual checks
-- The `okf-quality` gates depend on `okf` and `yq` and fail closed without them; two `okf-verify` scripts
+- The `okf-quality` gates depend on `okf` and [`yq`](https://github.com/mikefarah/yq) and fail closed without them; two `okf-verify` scripts
   (the inventory and the pull-request check) still depend on `python3` + `pyyaml`. No plugin-local
   scripts to install
 - Distinguish **spec** from **house convention** everywhere. OKF v0.2 requires parseable frontmatter

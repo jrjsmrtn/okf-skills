@@ -6,7 +6,7 @@ description: >
   Scaffold or restructure an Open Knowledge Format bundle — the directory layout, the reserved files and their constraints, link conventions, versioning, and gate wiring. Use when creating a new OKF bundle, extracting one from a parent repository, or auditing an existing bundle's structure.
 
 metadata:
-  version: "0.1.16"
+  version: "0.1.17"
 license: MIT
 ---
 
@@ -333,7 +333,7 @@ skipping. A gate that quietly does nothing is worse than no gate: it reports suc
 ## Validation
 
 **Use `okf` — do not hand-roll conformance.** The vendor-neutral Go CLI
-([`okfcli/okf`](https://github.com/okfcli/okf)) validates the spec far more thoroughly than a local
+([`okfcli/okf`](https://github.com/okfcli/okf)) validates the [spec](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md) far more thoroughly than a local
 script will: §5.2 ISO datetimes, §5.5 expiry, §8 index frontmatter, §9 log headings, and link
 resolution. It is one static binary, emits JSON, and exits non-zero on error.
 

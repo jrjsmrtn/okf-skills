@@ -6,7 +6,7 @@ description: >
   Author or revise a single concept in an Open Knowledge Format bundle. Use when adding a concept to an OKF bundle, correcting one, deciding whether a subject earns a file at all, choosing its `stale_after`, or wiring per-claim attribution between footnotes and `sources`.
 
 metadata:
-  version: "0.1.16"
+  version: "0.1.17"
 license: MIT
 ---
 
@@ -194,7 +194,7 @@ no `verified` entry. See `okf-verify`.
 ## Validation
 
 **First, `okf`.** The vendor-neutral CLI ([`okfcli/okf`](https://github.com/okfcli/okf)) covers the
-spec, including the footnote→`sources[].id` join and both footnote-*definition* directions, which
+[spec](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md), including the footnote→`sources[].id` join and both footnote-*definition* directions, which
 §5.1 makes a conformance matter rather than a style one (measured against v0.5.0, 2026-10-27):
 
 ```bash
@@ -253,7 +253,7 @@ damage.
   are structured data; treating them as text is how a two-space indent change becomes a parse error.
 - **Edit bodies by exact-match replacement with an assertion**, not `sed -i`. Assert the pattern is
   present *before* writing, and prefer failing loudly to writing hopefully.
-- **`mq` queries Markdown structurally**, which beats regex for "find every footnote definition" or
+- **[`mq`](https://github.com/harehare/mq) queries Markdown structurally**, which beats regex for "find every footnote definition" or
   "list the headings". Be cautious about using any processor to **rewrite** a concept: round-trip
   fidelity is a real risk, the `markdown-fidelity` harness exists to measure it, and the ranking
   between processors has already reversed once — so check current numbers rather than trusting a
