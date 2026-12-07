@@ -12,6 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`okf-quality`: the self-test's shell reached the agent with words from the request in place of `$1`, `$2`
+  and `$3`.** Claude Code replaces `$0`, `$1`, `$2` ... in a `SKILL.md` body with the arguments the skill was invoked
+  with, counting from zero (measured 2026-12-07 with a scratch skill: invoked with `use lefthook now`, `"$1"`
+  arrived as `"lefthook"`; invoked with none, the body arrives untouched). The `run`, `expect` and `plant` helpers
+  now read `${1}`, `${2}` and `${3}`, the same to the shell, which the replacement leaves alone. Checked by invoking
+  the fixed skill with 31 arguments and reading what it delivers.
+- **`okf-verify`: the example amount `$26,249.32` is now written `USD 26,249.32`**, so no `$` is followed by a digit
+  anywhere in a skill body. It was the same shape; it was not observed to be damaged.
+
 ## [0.1.17] - 2026-11-14
 
 **The plugin delegated conformance to `okf` and never pointed at the standard `okf` implements.**

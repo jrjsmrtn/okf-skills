@@ -194,16 +194,16 @@ repository root, with the gates above saved as `.lefthook.yml`:
 # okf-quality:selftest
 B="${BUNDLE:-knowledge}"
 here=$PWD
-run() { # run <gate> in the (possibly planted) copy at $1
-  ( cd "$1" && yq ".pre-commit.commands[\"$2\"].run" "$here/.lefthook.yml" | BUNDLE="$B" sh ) >/dev/null 2>&1
+run() { # run <gate> in the (possibly planted) copy at ${1}
+  ( cd "${1}" && yq ".pre-commit.commands[\"${2}\"].run" "$here/.lefthook.yml" | BUNDLE="$B" sh ) >/dev/null 2>&1
 }
-sweep() { ( cd "$1" && BUNDLE="$B" sh "$here/.okf-expiry.sh" ) >/dev/null 2>&1; }
+sweep() { ( cd "${1}" && BUNDLE="$B" sh "$here/.okf-expiry.sh" ) >/dev/null 2>&1; }
 
 work=$(mktemp -d) || exit 1
 trap 'rm -rf "$work"' EXIT
 fail=0
 expect() { # expect <label> <want: 0|1> <got>
-  if [ "$3" -eq "$2" ]; then echo "ok   $1"; else echo "WRONG $1 (wanted exit $2, got $3)"; fail=1; fi
+  if [ "${3}" -eq "${2}" ]; then echo "ok   ${1}"; else echo "WRONG ${1} (wanted exit ${2}, got ${3})"; fail=1; fi
 }
 
 # the clean control must pass, or every "fails" below proves nothing
@@ -215,7 +215,7 @@ sweep "$work/clean";                   expect "clean: sweep"               0 $?
 first=$(find "$B" -name '*.md' ! -name index.md ! -name log.md | head -1)
 plant() { # plant <name> <shell edit of $copy>
   rm -rf "$work/p"; mkdir -p "$work/p"; cp -R "$B" "$work/p/"
-  copy="$work/p/$first"; eval "$2"
+  copy="$work/p/$first"; eval "${2}"
 }
 plant footnote  'printf "\n[^zz]: planted\n" >> "$copy"';          run "$work/p" okf-findings;       expect "planted unmatched footnote -> okf-findings fails" 1 $?
 plant deadlink  'printf "\nSee [x](nope.md).\n" >> "$copy"';       run "$work/p" okf-findings;       expect "planted dead link -> okf-findings fails" 1 $?
