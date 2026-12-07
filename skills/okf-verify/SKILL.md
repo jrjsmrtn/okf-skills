@@ -392,7 +392,7 @@ for what the full sentence would have cost the paragraph.
 
 **Do not quote a figure from a page that recomputes.** Some sources render per-viewer or per-week:
 one platform's statistics page recomputed every payday *and* rendered amounts in the viewer's
-currency, so the same payday read twice gave `$26,249.32` and `22.486,21 €`. A quotation of either
+currency, so the same payday read twice gave `USD 26,249.32` and `22.486,21 €`. A quotation of either
 is true in one locale for one week. **Report such figures with a read-on date instead of quoting
 them**, and say in the concept that the source recomputes — the reader needs to know the number has
 a shelf life, not just a source.
