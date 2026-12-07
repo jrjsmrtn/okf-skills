@@ -6,7 +6,7 @@ description: >
   Wire the quality gates for an OKF bundle repository — which checks run on every commit, which run on a schedule, and how to make the `okf` CLI fail a build, because it exits 0 on warnings. Use when creating a bundle repository, adding hooks or CI to an existing one, after a gate passed something it should have failed, or when scheduling the expiry sweep. Complements setup-git-hooks with the checks only a bundle needs.
 
 metadata:
-  version: "0.1.17"
+  version: "0.1.18"
 license: MIT
 ---
 
